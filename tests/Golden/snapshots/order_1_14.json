@@ -112,6 +112,7 @@
                 "kyc_details": [
                     {
                         "vendor_name": "socure",
+                        "updated_at": "2025-03-11T09:42:11+00:00",
                         "update_at": "2025-03-11T09:42:11+00:00",
                         "kyc_verified": true,
                         "kyc_type": "soft"

@@ -156,7 +156,7 @@ final class GoldenSamples {
         $customer->kyc_details = [
             new Model\KycDetails([
                 'vendor_name' => 'socure',
-                'update_at' => '2025-03-11T09:42:11+00:00',
+                'updated_at' => '2025-03-11T09:42:11+00:00',
                 'kyc_verified' => true,
                 'kyc_type' => 'soft',
             ]),

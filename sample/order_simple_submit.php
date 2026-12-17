@@ -127,6 +127,7 @@ $customer = new Model\Customer(array(
     'kyc_verified' => true,
     'kyc_details' => array(new Model\KycDetails(array(
         'vendor_name' => 'socure',
+        'updated_at' => '2008-01-10T11:00:00-05:00',
         'kyc_verified' => true,
         'kyc_type' => Constants\KycType::SOFT
     )))
