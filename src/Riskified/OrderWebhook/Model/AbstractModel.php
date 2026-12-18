@@ -18,6 +18,7 @@
 namespace Riskified\OrderWebhook\Model;
 
 use Riskified\Common\Riskified;
+use Riskified\Common\PhpCompat;
 use Riskified\OrderWebhook\Exception;
 
 /**
@@ -166,12 +167,12 @@ abstract class AbstractModel {
                 if (!is_string($value)) {
                     return $exception;
                 }
-                if (count($types) > 1 && $types[1][0] == '/' && !preg_match($types[1], $value)) {
+                if (count($types) > 1 && $types[1][0] == '/' && !PhpCompat::preg_match($types[1], $value)) {
                     return array(new Exception\FormatMismatchPropertyException($this, $key, $types, $value));
                 }
                 break;
             case 'number':
-                if (!preg_match('/^[0-9]+$/', $value)) {
+                if (!PhpCompat::preg_match('/^[0-9]+$/', $value)) {
                     return $exception;
                 }
                 break;
@@ -250,7 +251,7 @@ abstract class AbstractModel {
      * @return boolean True if $date is a valid date
      */
     private function is_date($date) {
-        return (strtotime($date));
+        return (PhpCompat::strtotime($date));
     }
 
     /**

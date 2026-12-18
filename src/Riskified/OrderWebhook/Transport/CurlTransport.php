@@ -17,6 +17,7 @@
 
 namespace Riskified\OrderWebhook\Transport;
 
+use Riskified\Common\PhpCompat;
 use Riskified\OrderWebhook\Exception;
 
 /**
@@ -57,7 +58,7 @@ class CurlTransport extends AbstractTransport {
         }
 
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
+        $this->close_handle($ch);
 
         return $this->json_response($body, $status);
     }
@@ -91,9 +92,21 @@ class CurlTransport extends AbstractTransport {
         }
 
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
+        $this->close_handle($ch);
 
         return $this->json_response($body, $status);
+    }
+
+    /**
+     * curl_close() is deprecated since PHP 8.5 (no-op since 8.0, handles are objects
+     * freed on destruct), so only call it on versions below that.
+     *
+     * @param resource|\CurlHandle $ch
+     */
+    private function close_handle($ch) {
+        if (PHP_VERSION_ID < 80000) {
+            curl_close($ch);
+        }
     }
 
     /**
@@ -104,7 +117,7 @@ class CurlTransport extends AbstractTransport {
      * @throws \Riskified\OrderWebhook\Exception\UnsuccessfulActionException
      */
     private function json_response($body, $status) {
-        $response = json_decode($body);
+        $response = PhpCompat::json_decode($body);
 
         if ($status != 200) {
             throw new Exception\UnsuccessfulActionException($body, $status);
